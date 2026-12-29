@@ -229,12 +229,9 @@ public class MainActivity extends Activity implements SensorEventListener {
 
         addSectionHeader(panel, "ENGINEERING SCOPE");
         TextView note = makeText(
-                "MEASURED values come directly from Android hardware sensors and BatteryManager.
-"
+                "MEASURED values come directly from Android hardware sensors and BatteryManager.\n"
                         + "THEORETICAL values in the Energy and Capacitor tabs use Faraday's Law, Ohm's Law, "
-                        + "P = V·I, Q = C·V, and E = ½CV².
-
-"
+                        + "P = V·I, Q = C·V, and E = ½CV².\n\n"
                         + "Android does not expose individual motherboard capacitor voltage or allow software "
                         + "to create electrical energy.",
                 12, false, COL_AMBER);
@@ -291,15 +288,10 @@ public class MainActivity extends Activity implements SensorEventListener {
 
         addSectionHeader(panel, "EQUATIONS IMPLEMENTED");
         TextView eq = makeText(
-                "• Faraday's Law:  EMF = -N · dΦ/dt  (dΦ/dt = A · dB/dt)
-"
-                        + "• Ohm's Law:      V = I · R   →   I = V / R
-"
-                        + "• Power:          P = V · I = V² / R
-"
-                        + "• Kinetic est.:   P_k = η · m · a_dyn · v_est
-
-"
+                "• Faraday's Law:  EMF = -N · dΦ/dt  (dΦ/dt = A · dB/dt)\n"
+                        + "• Ohm's Law:      V = I · R   →   I = V / R\n"
+                        + "• Power:          P = V · I = V² / R\n"
+                        + "• Kinetic est.:   P_k = η · m · a_dyn · v_est\n\n"
                         + "Note: Outputs are strictly theoretical estimates from live motion "
                         + "and magnetic-field rate changes, not harvested battery charge.",
                 12, false, COL_MUTED);
@@ -509,9 +501,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         String pctStr = batteryPct >= 0 ? batteryPct + "%" : "unavailable";
         String tempStr = batteryTempTenths >= 0 ? String.format(Locale.US, "%.1f °C", batteryTempTenths / 10f) : "unavailable";
         batteryCardText.setText(String.format(Locale.US,
-                "Level: %s   |   Voltage: %s
-Status: %s (%s)
-Temp: %s   |   Health: %s   |   Tech: %s",
+                "Level: %s   |   Voltage: %s\nStatus: %s (%s)\nTemp: %s   |   Health: %s   |   Tech: %s",
                 pctStr, vStr, statusLabel(batteryStatus), plugLabel(plugged),
                 tempStr, healthLabel(batteryHealth), batteryTech));
 
@@ -524,28 +514,21 @@ Temp: %s   |   Health: %s   |   Tech: %s",
             String cntStr = (counterUah != Long.MIN_VALUE && counterUah > 0)
                     ? String.format(Locale.US, "%.1f mAh", counterUah / 1000.0)
                     : "not exposed by device";
-            batteryApiText.setText("BatteryManager properties:
-  • Instant current: " + curStr
-                    + "
-  • Charge counter: " + cntStr);
+            batteryApiText.setText("BatteryManager properties:\n  • Instant current: " + curStr
+                    + "\n  • Charge counter: " + cntStr);
         }
 
         accelCardText.setText(hasAccel
-                ? String.format(Locale.US, "Accelerometer (%.1f Hz)
-X: %.3f   Y: %.3f   Z: %.3f m/s²
-|a| = %.3f m/s²",
+                ? String.format(Locale.US, "Accelerometer (%.1f Hz)\nX: %.3f   Y: %.3f   Z: %.3f m/s²\n|a| = %.3f m/s²",
                 accelRateHz, ax, ay, az, Math.sqrt(ax * ax + ay * ay + az * az))
                 : (accel == null ? "Accelerometer: NOT AVAILABLE" : "Accelerometer: waiting for reading..."));
 
         gyroCardText.setText(hasGyro
-                ? String.format(Locale.US, "Gyroscope
-X: %.4f   Y: %.4f   Z: %.4f rad/s", gx, gy, gz)
+                ? String.format(Locale.US, "Gyroscope\nX: %.4f   Y: %.4f   Z: %.4f rad/s", gx, gy, gz)
                 : (gyro == null ? "Gyroscope: NOT AVAILABLE" : "Gyroscope: waiting for reading..."));
 
         magCardText.setText(hasMag
-                ? String.format(Locale.US, "Magnetometer (%.1f Hz)
-X: %.2f   Y: %.2f   Z: %.2f µT
-|B| = %.2f µT   |   dB/dt = %.2f µT/s",
+                ? String.format(Locale.US, "Magnetometer (%.1f Hz)\nX: %.2f   Y: %.2f   Z: %.2f µT\n|B| = %.2f µT   |   dB/dt = %.2f µT/s",
                 magRateHz, mx, my, mz, Math.sqrt(mx * mx + my * my + mz * mz), dBdtMicroTps)
                 : (mag == null ? "Magnetometer: NOT AVAILABLE" : "Magnetometer: waiting for reading..."));
 
@@ -579,30 +562,18 @@ X: %.2f   Y: %.2f   Z: %.2f µT
         double battLoadP = EnergyEngine.loadPowerWatts(battV, loadR);
 
         energyOutText.setText(
-                "FARADAY INDUCTION (using live dB/dt):
-"
-                        + "  • dB/dt = " + String.format(Locale.US, "%.2f µT/s", dBdtMicroTps) + "
-"
-                        + "  • EMF = -N·dΦ/dt = " + EnergyEngine.formatVolts(emf) + "
-"
-                        + "  • Load I = |EMF|/R = " + String.format(Locale.US, "%.3f µA", iOhm * 1e6) + "
-"
-                        + "  • EM Power P = V·I = " + EnergyEngine.formatWatts(pEm) + "
-
-"
-                        + "KINETIC HARVESTING (using live |a| - g):
-"
-                        + "  • Dynamic accel = " + String.format(Locale.US, "%.3f m/s²", aDyn) + "
-"
-                        + "  • Theoretical P_k = " + EnergyEngine.formatWatts(pKin) + "
-
-"
-                        + "OHM'S LAW AT MEASURED BATTERY VOLTAGE:
-"
+                "FARADAY INDUCTION (using live dB/dt):\n"
+                        + "  • dB/dt = " + String.format(Locale.US, "%.2f µT/s", dBdtMicroTps) + "\n"
+                        + "  • EMF = -N·dΦ/dt = " + EnergyEngine.formatVolts(emf) + "\n"
+                        + "  • Load I = |EMF|/R = " + String.format(Locale.US, "%.3f µA", iOhm * 1e6) + "\n"
+                        + "  • EM Power P = V·I = " + EnergyEngine.formatWatts(pEm) + "\n\n"
+                        + "KINETIC HARVESTING (using live |a| - g):\n"
+                        + "  • Dynamic accel = " + String.format(Locale.US, "%.3f m/s²", aDyn) + "\n"
+                        + "  • Theoretical P_k = " + EnergyEngine.formatWatts(pKin) + "\n\n"
+                        + "OHM'S LAW AT MEASURED BATTERY VOLTAGE:\n"
                         + "  • V_batt = " + String.format(Locale.US, "%.3f V", battV)
                         + "  |  I (at " + String.format(Locale.US, "%.0fΩ", loadR) + ") = "
-                        + String.format(Locale.US, "%.2f mA", battOhmI * 1e3) + "
-"
+                        + String.format(Locale.US, "%.2f mA", battOhmI * 1e3) + "\n"
                         + "  • Load power P = V²/R = " + EnergyEngine.formatWatts(battLoadP));
     }
 
@@ -618,21 +589,14 @@ X: %.2f   Y: %.2f   Z: %.2f µT
                 CapacitorEngine.analyze(cUf, vs, r, boostV, boostEta, loadMa);
 
         capResultText.setText(
-                "• Charge Q = C·V = " + CapacitorEngine.formatCoulombs(res.chargeCoulombs) + "
-"
-                        + "• Stored Energy E = ½CV² = " + CapacitorEngine.formatJoules(res.energyJoules) + "
-"
-                        + "• RC Time Constant τ = R·C = " + CapacitorEngine.formatSeconds(res.timeConstantSec) + "
-"
+                "• Charge Q = C·V = " + CapacitorEngine.formatCoulombs(res.chargeCoulombs) + "\n"
+                        + "• Stored Energy E = ½CV² = " + CapacitorEngine.formatJoules(res.energyJoules) + "\n"
+                        + "• RC Time Constant τ = R·C = " + CapacitorEngine.formatSeconds(res.timeConstantSec) + "\n"
                         + "• Peak Charge Current I₀ = Vs/R = "
-                        + String.format(Locale.US, "%.2f mA", res.peakCurrentAmps * 1e3) + "
-"
+                        + String.format(Locale.US, "%.2f mA", res.peakCurrentAmps * 1e3) + "\n"
                         + "• Series Resistor Heat Loss (0→Vs) = "
-                        + CapacitorEngine.formatJoules(res.seriesResistorLossJ) + "
-
-"
-                        + "BOOST CONVERTER REQUIREMENT:
-"
+                        + CapacitorEngine.formatJoules(res.seriesResistorLossJ) + "\n\n"
+                        + "BOOST CONVERTER REQUIREMENT:\n"
                         + String.format(Locale.US,
                         "• To output %.2f V @ %.0f mA (η=%.0f%%), input must supply %.2f mA at %.2f V.",
                         res.boostTargetV, loadMa, res.boostEfficiency * 100.0,
@@ -660,7 +624,7 @@ X: %.2f   Y: %.2f   Z: %.2f µT
         if (et == null) return fallback;
         try {
             double v = Double.parseDouble(et.getText().toString().trim());
-            if (Double.isFinite(v) && v >= 0.0) return v;
+            if (!Double.isNaN(v) && !Double.isInfinite(v) && v >= 0.0) return v;
         } catch (Exception ignored) {
         }
         return fallback;
